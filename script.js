@@ -603,7 +603,7 @@ function init() {
     gsap.from(lay, { opacity: 0, y: i => [0, 40, 30, 18, 0][i], duration: 1.2, stagger: .09, delay: .1, clearProps: 'transform,opacity' });
     const txt = $('.hero-txt');
     /* интро текста - только если скрипты пришли быстро (класс pre ещё стоит); пришли поздно - текст уже виден, не мигаем */
-    if (document.documentElement.classList.contains('pre')) { document.documentElement.classList.remove('pre'); gsap.from([$('.kicker', txt), $('.btns', txt), $('.ig-link', txt)], { opacity: 0, y: 22, duration: .9, stagger: .1, delay: .15, clearProps: 'all' }); }
+    if (document.documentElement.classList.contains('pre')) { document.documentElement.classList.remove('pre'); gsap.from([$('.kicker', txt), $('.btns', txt), $('.ig-link', txt)].filter(Boolean), { opacity: 0, y: 22, duration: .9, stagger: .1, delay: .15, clearProps: 'all' }); }
     if (matchMedia('(hover:hover)').matches) { const qx = gsap.quickTo(hero.far, 'x', { duration: .8 }); heroEl.addEventListener('pointermove', e => { if (heroKey === 'd') qx((e.clientX / innerWidth - .5) * -26); }); }
 
     /* появление секций */
